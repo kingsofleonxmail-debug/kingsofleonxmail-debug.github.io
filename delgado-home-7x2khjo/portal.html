@@ -7,7 +7,11 @@
 (function () {
   var NEW = "https://delgado-home-7x2khjo.pages.dev", P = "/delgado-home-7x2khjo";
   var path = location.pathname;
-  if (path.indexOf(P) !== 0) { document.title = "Not found"; return; }   // the owner's other sites are untouched
+  if (path.indexOf(P) !== 0) {   // the owner's other sites are untouched
+    document.title = "Page not found";
+    document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; });
+    return;
+  }
   path = path.slice(P.length) || "/";
   var keep = {};
   try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(fd-|ptimers)/.test(k)) keep[k] = localStorage.getItem(k); } } catch (e) {}
