@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Moving…</title>
+<script>
+/* The Delgado pages moved to Cloudflare. This sends you to the same page there and hands over this
+   device's saved settings (family code, preferences) once, in the # part, which never leaves the device. */
+(function () {
+  var NEW = "https://delgado-home-7x2khjo.pages.dev", P = "/delgado-home-7x2khjo";
+  var path = location.pathname;
+  if (path.indexOf(P) !== 0) { document.title = "Not found"; return; }   // the owner's other sites are untouched
+  path = path.slice(P.length) || "/";
+  var keep = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(fd-|ptimers)/.test(k)) keep[k] = localStorage.getItem(k); } } catch (e) {}
+  var hash = location.hash || "";
+  if (Object.keys(keep).length) {
+    var mv = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(keep)))));
+    hash = (hash ? hash + "&" : "#") + "mv=" + mv;
+  }
+  location.replace(NEW + path + location.search + hash);
+})();
+</script></head>
+<body style="font:16px system-ui;background:#0b1220;color:#cfe3ff;padding:24px">Moving to the new address…</body></html>
